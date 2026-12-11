@@ -267,7 +267,7 @@ def derive_nodes_url() -> str:
     if "/" in repo:
         owner, name = repo.split("/", 1)
         if owner and name:
-            return f"https://sunshineself.github.io/gate-myself/nodes.txt"
+            return f"https://{owner.lower()}.github.io/{name}/nodes.txt"
     return "https://sunshineself.github.io/gate-myself/nodes.txt"
 
 
@@ -296,7 +296,7 @@ class Config:
         if not raw_worker:
             domain = os.environ.get("DOMAIN", "").strip()
             if domain:
-                raw_worker = f"https://myfour.myselfone.cc.cd/check?sstp=vpn:vpn@"
+                raw_worker = domain
         worker_base = normalize_worker_base(raw_worker)
 
         static_raw = os.environ.get("HOSTS_ENTRY", "").strip()
